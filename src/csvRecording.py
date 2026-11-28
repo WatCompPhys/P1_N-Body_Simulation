@@ -6,7 +6,7 @@ import functions as f
 
 """
 .CSV file format: 
-x1 x2 x3 ... xn y1 y2 y3 ... yn z1 z2 z3 ... zn 
+time body1 body2 ... bodyn 
 [data for each timestep] 
 
 
