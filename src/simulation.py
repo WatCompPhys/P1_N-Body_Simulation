@@ -97,16 +97,15 @@ Previous Position: {self.prevPos}
 
 
 ## list of N bodies, where N is physicsConstants.N
-bodies = [Body(initialConditions.massDist,
-               BodyVector(initialConditions.posDist,
-                          initialConditions.posDist,
-                          initialConditions.posDist),
-               BodyVector(initialConditions.velDist,
-                          initialConditions.velDist,
-                          initialConditions.velDist))
-          for _ in range(physicsConstants.N)]
+bodies = [Body(initialConditions.massDist[i],
+               BodyVector(initialConditions.posDist[0][i],
+                          initialConditions.posDist[1][i],
+                          initialConditions.posDist[2][i]),
+               BodyVector(initialConditions.velDist[0][i],
+                          initialConditions.velDist[1][i],
+                          initialConditions.velDist[2][i]))
+          for i in range(physicsConstants.N)]
 
 
-# print(bodies)
-b=bodies[0]
-print(b.getPosition())
+for i in range(len(bodies)):
+    print(bodies[i])
