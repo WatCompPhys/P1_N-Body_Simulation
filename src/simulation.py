@@ -104,8 +104,8 @@ bodies = [Body(initialConditions.massDist[i],
                BodyVector(initialConditions.velDist[0][i],
                           initialConditions.velDist[1][i],
                           initialConditions.velDist[2][i]))
-          for i in range(physicsConstants.N)]
+        for i in range(physicsConstants.N)]
 
 
-for i in range(len(bodies)):
-    print(bodies[i])
+# for i in range(len(bodies)):
+#     print(bodies[i])
