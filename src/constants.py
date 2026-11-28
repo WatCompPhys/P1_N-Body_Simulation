@@ -8,5 +8,5 @@ class physicsConstants:
 
 class initialConditions:
     massDist = np.random.normal(loc=4, scale=2, size=physicsConstants.N)
-    posDist = np.random.exponential(scale=4, size=physicsConstants.N)
-    velDist = np.random.exponential(scale=1, size=physicsConstants.N)
+    posDist = [np.random.exponential(scale=4, size=physicsConstants.N) for _ in range(3)]
+    velDist = [np.random.exponential(scale=1, size=physicsConstants.N) for _ in range(3)]
