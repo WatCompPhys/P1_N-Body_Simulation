@@ -3,7 +3,7 @@ import simulation
 
 class ForceCalculator: 
     def gravitationalForces(self, a : Body, b : Body) -> BodyVector:
-        r_vec = a.pos - b.pos
+        r_vec = b.pos - a.pos
         r_mag = r_vec.magnitude()
         
         if r_mag == 0:
@@ -34,11 +34,16 @@ class KinematicCalculator:
     store the current accelerations of the bodies in a list, which will then be 
     passed into this function
     '''
-       
-    def KinemtaticCalculator(self, bodies: list[Body], oldacc, time_each_step: float): 
+
+    def UpdatePos(self, bodies: list[Body], time_each_step: float) -> None: 
         i = 0
         for body in bodies: 
             body.pos = body.pos + body.vel.scale(time_each_step) + body.accel.scale(0.5 * time_each_step ** 2)
+            i += 1
+            
+    def UpdateVel(self, bodies: list[Body], oldacc, time_each_step: float) -> None:
+        i = 0
+        for body in bodies: 
             body.vel = body.vel + (oldacc[i]+body.accel).scale(0.5 * time_each_step)
             i += 1
         
